@@ -12,7 +12,19 @@ dns:
   - 223.5.5.5
   - 119.29.29.29
 proxies:
-- name: Clash-tuic-0
+- name: Clash-hysteria-0
+  type: hysteria
+  server: 2a14:7584:d097::a
+  port: 54177
+  auth-str: dongtaiwang.com
+  sni: apple.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+- name: Clash-tuic-1
   server: 163.172.116.154
   port: 33887
   type: tuic
@@ -25,32 +37,7 @@ proxies:
   udp-relay-mode: native
   skip-cert-verify: true
   congestion-controller: bbr
-- name: Clash-hysteria-1
-  type: hysteria
-  server: 2a14:7584:d097::a
-  port: 54177
-  auth-str: dongtaiwang.com
-  sni: apple.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  protocol: udp
-  up: 11 Mbps
-  down: 55 Mbps
 - name: Clash-tuic-2
-  server: 5.178.101.117
-  port: 30006
-  type: tuic
-  uuid: 36106e0f-4d9a-470b-a3fd-535f3b7a1e92
-  password: dongtaiwang.com
-  sni: www.microsoft.com
-  alpn:
-  - h3
-  request-timeout: 8000
-  udp-relay-mode: native
-  skip-cert-verify: true
-  congestion-controller: bbr
-- name: Clash-tuic-3
   server: ip1.758733.xyz
   port: 10088
   type: tuic
@@ -63,41 +50,22 @@ proxies:
   udp-relay-mode: native
   skip-cert-verify: true
   congestion-controller: bbr
-- name: VLESS-Reality-2.json
-  type: vless
-  server: 2001:bc8:32d7:302::15
-  port: 37783
-  uuid: a289c660-1b12-432b-a06c-c2ae469272b0
-  cipher: auto
-  tls: true
-  udp: true
-  servername: www.yahoo.com
-  network: xhttp
-  reality-opts:
-    public-key: tQeEamJmYVUUfjRLX7ETvMnPj4DrHzRhR5TI684oYgg
-    short-id: 21569dd6
-  client-fingerprint: chrome
-  xhttp-opts:
-    path: /OCrp5Ajs
+- name: Clash-tuic-3
+  server: 5.178.101.117
+  port: 30006
+  type: tuic
+  uuid: 36106e0f-4d9a-470b-a3fd-535f3b7a1e92
+  password: dongtaiwang.com
+  sni: www.microsoft.com
+  alpn:
+  - h3
+  request-timeout: 8000
+  udp-relay-mode: native
+  skip-cert-verify: true
+  congestion-controller: bbr
 - name: VLESS-Reality-4.json
   type: vless
   server: 2001:bc8:32d7:302::17
-  port: 37783
-  uuid: a289c660-1b12-432b-a06c-c2ae469272b0
-  cipher: auto
-  tls: true
-  udp: true
-  servername: www.yahoo.com
-  network: xhttp
-  reality-opts:
-    public-key: tQeEamJmYVUUfjRLX7ETvMnPj4DrHzRhR5TI684oYgg
-    short-id: 21569dd6
-  client-fingerprint: chrome
-  xhttp-opts:
-    path: /OCrp5Ajs
-- name: VLESS-Reality-1.json
-  type: vless
-  server: 2001:bc8:32d7:302::14
   port: 37783
   uuid: a289c660-1b12-432b-a06c-c2ae469272b0
   cipher: auto
@@ -127,18 +95,38 @@ proxies:
   client-fingerprint: chrome
   xhttp-opts:
     path: /OCrp5Ajs
-- name: Hys1-2.json
-  type: hysteria
-  server: 137.175.82.44
-  port: 443
-  auth_str: dongtaiwang.com
-  up: 10 Mbps
-  down: 50 Mbps
-  sni: bing.com
-  alpn:
-  - h3
-  protocol: udp
-  skip-cert-verify: true
+- name: VLESS-Reality-1.json
+  type: vless
+  server: 2001:bc8:32d7:302::14
+  port: 37783
+  uuid: a289c660-1b12-432b-a06c-c2ae469272b0
+  cipher: auto
+  tls: true
+  udp: true
+  servername: www.yahoo.com
+  network: xhttp
+  reality-opts:
+    public-key: tQeEamJmYVUUfjRLX7ETvMnPj4DrHzRhR5TI684oYgg
+    short-id: 21569dd6
+  client-fingerprint: chrome
+  xhttp-opts:
+    path: /OCrp5Ajs
+- name: VLESS-Reality-2.json
+  type: vless
+  server: 2001:bc8:32d7:302::15
+  port: 37783
+  uuid: a289c660-1b12-432b-a06c-c2ae469272b0
+  cipher: auto
+  tls: true
+  udp: true
+  servername: www.yahoo.com
+  network: xhttp
+  reality-opts:
+    public-key: tQeEamJmYVUUfjRLX7ETvMnPj4DrHzRhR5TI684oYgg
+    short-id: 21569dd6
+  client-fingerprint: chrome
+  xhttp-opts:
+    path: /OCrp5Ajs
 - name: Hys1-4.json
   type: hysteria
   server: 5.83.129.90
@@ -155,6 +143,18 @@ proxies:
   type: hysteria
   server: 137.175.82.41
   port: 20022
+  auth_str: dongtaiwang.com
+  up: 10 Mbps
+  down: 50 Mbps
+  sni: bing.com
+  alpn:
+  - h3
+  protocol: udp
+  skip-cert-verify: true
+- name: Hys1-2.json
+  type: hysteria
+  server: 137.175.82.44
+  port: 443
   auth_str: dongtaiwang.com
   up: 10 Mbps
   down: 50 Mbps
@@ -262,17 +262,17 @@ proxy-groups:
   proxies:
   - ♻️ 自动选择
   - DIRECT
-  - Clash-tuic-0
-  - Clash-hysteria-1
+  - Clash-hysteria-0
+  - Clash-tuic-1
   - Clash-tuic-2
   - Clash-tuic-3
-  - VLESS-Reality-2.json
   - VLESS-Reality-4.json
-  - VLESS-Reality-1.json
   - VLESS-Reality-3.json
-  - Hys1-2.json
+  - VLESS-Reality-1.json
+  - VLESS-Reality-2.json
   - Hys1-4.json
   - Hys1-1.json
+  - Hys1-2.json
   - Extra-visa.com
   - Extra-www.visa.com
   - Extra-www.visa.cn
@@ -287,17 +287,17 @@ proxy-groups:
   url: http://www.gstatic.com/generate_204
   interval: 300
   proxies:
-  - Clash-tuic-0
-  - Clash-hysteria-1
+  - Clash-hysteria-0
+  - Clash-tuic-1
   - Clash-tuic-2
   - Clash-tuic-3
-  - VLESS-Reality-2.json
   - VLESS-Reality-4.json
-  - VLESS-Reality-1.json
   - VLESS-Reality-3.json
-  - Hys1-2.json
+  - VLESS-Reality-1.json
+  - VLESS-Reality-2.json
   - Hys1-4.json
   - Hys1-1.json
+  - Hys1-2.json
   - Extra-visa.com
   - Extra-www.visa.com
   - Extra-www.visa.cn
