@@ -1,5 +1,5 @@
 {
-"server": "137.175.82.41:25672",
+"server": "137.175.82.43:25672",
 "protocol": "udp",
 "up_mbps": 11,
 "down_mbps": 55,
